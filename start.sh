@@ -89,6 +89,9 @@ until kafka-topics.sh --bootstrap-server "$KAFKA_ADDRS" --list > /dev/null 2>&1;
 # 11. fanout topic with LANES partitions
 kafka-topics.sh --bootstrap-server "$KAFKA_ADDRS" --create --if-not-exists \
   --topic "$KAFKA_TOPIC" --partitions "$LANES" --replication-factor 1
+# save each batch to disk before kafka replies
+kafka-configs.sh --bootstrap-server "$KAFKA_ADDRS" --alter \
+  --entity-type topics --entity-name "$KAFKA_TOPIC" --add-config flush.messages=1
 
 # 12. LANES consumers
 for i in $(seq 1 "$LANES"); do

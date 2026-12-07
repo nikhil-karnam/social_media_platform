@@ -55,4 +55,6 @@ var Producer = &kafka.Writer{
 	BatchTimeout: 10 * time.Millisecond,
 	// so the same key goes to the same producer
 	Balancer: &kafka.Hash{},
+	// wait for kafka to confirm action done before responding done. with flush.messages=1 in the shell script, the action is saving to disk
+	RequiredAcks: kafka.RequireOne,
 }
